@@ -33,6 +33,10 @@ Als ZIP in Moodle hochladen:
 
 Die Graphen für die 2 Screenshots werden angezeigt, nach einem Klick auf "Fetch time series". Bitte entsprechend den Zoom so ausrichten, dass nur der tatsächliche "User Journey" im Screenshot zu sehen ist.
 
+Die Screenshots sollten in etwa wie die hier verlinkten aussehen:
+- [CPU](./images/cpu.png)
+- [Energy](./images/energy.png)
+
 ## Vorbereitung
 
 1. Starten der GitHub Codespaces-Umgebung: <https://github.com/envite-consulting/green-metrics-tool/tree/green-it-lecture>
