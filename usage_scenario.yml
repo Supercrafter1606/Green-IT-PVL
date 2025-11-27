@@ -1,0 +1,35 @@
+---
+name: "hft-stuttgart.de User Journey (with caching)"
+author: David Kopp
+description: Executes a user journey on the website hft-stuttgart.de and uses Squid for caching
+
+compose-file: !include compose.yml
+
+flow:
+  - name: Warmup and Caching
+    container: gcb-playwright
+    hidden: true
+    commands:
+      - type: console
+        command: PROXY_SERVER=http://squid:3128 python3 /tmp/repo/playwright-flow.py
+        shell: bash
+        log-stdout: true
+        log-stderr: true
+
+  - name: Pause
+    container: gcb-playwright
+    commands:
+      - type: console
+        command: sleep 10
+        note: Pause
+
+  - name: User Journey
+    container: gcb-playwright
+    commands:
+      - type: console
+        command: PROXY_SERVER=http://squid:3128 python3 /tmp/repo/playwright-flow.py
+        shell: bash
+        note: Starting User Journey
+        read-notes-stdout: true
+        log-stdout: true
+        log-stderr: true

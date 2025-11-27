@@ -1,0 +1,19 @@
+---
+name: "hft-stuttgart.de User Journey (development)"
+author: David Kopp
+description: Executes a user journey on the website hft-stuttgart.de
+
+compose-file: !include compose.yml
+
+flow:
+
+  - name: User Journey
+    container: gcb-playwright
+    commands:
+      - type: console
+        command: python3 /tmp/repo/playwright-flow.py
+        shell: bash
+        note: Starting User Journey
+        read-notes-stdout: true
+        log-stdout: true
+        log-stderr: true

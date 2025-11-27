@@ -1,0 +1,17 @@
+services:
+
+  gcb-playwright:
+    image: greencoding/gcb_playwright:v21
+    depends_on:
+      squid:
+        condition: service_healthy
+
+  squid:
+    image: greencoding/squid_reverse_proxy:v5
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "--proxy", "http://squid:3128", "https://www.google.com", "--insecure"]
+      interval: "1h" # effectively turns repeated healthchecks during runtime off
+      start_period: "60s"
+      start_interval: "1s"
+    ports:
+      - 3128:3128
