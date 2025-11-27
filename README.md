@@ -1,6 +1,6 @@
 # HfT Stuttgart User Journey
 
-Ziel dieses Repositories ist es eine User Journey auf der Website der HfT Stuttgart mit dem Green Metrics Tool (GMT) zu vermessen.
+Für die PVL soll eine User Journey auf der Website der HfT Stuttgart mit dem Green Metrics Tool (GMT) gemessen werden.
 Hierfür wird [Playwright](https://playwright.dev/) genutzt, welches einen Browser im Headless-Modus startet und die Interaktionen auf der Website ausführt.
 
 Für die Messung darf die GitHub Codespaces-Umgebung genutzt werden, die in der Vorlesung eingeführt wurde. Erklärungen zur Nutzung von GitHub Codespaces siehe Folien "GIT-Messungen_und_Monitoring_2_Uebungen.pdf" in Moodle.
@@ -39,7 +39,7 @@ Die Graphen für die 2 Screenshots werden angezeigt, nach einem Klick auf "Fetch
 2. Ausführung der Befehle in "Einrichtung" oder, falls die Codespaces-Umgebung aus der Übung wiederverwendet wird, beachten Sie bitte die Hinweise im Abschnitt "Neustart Codespaces-Umgebung" ([green-it-lecture.md](https://github.com/envite-consulting/green-metrics-tool/blob/green-it-lecture/.devcontainer/green-it-lecture.md))
 3. Klonen dieses Repositories:
     ```sh
-    git clone https://gitlab.com/envite-consulting/gswe-lecture-public/pvl-measurement
+    git clone https://gitlab.com/envite-consulting/gswe-lecture-public/pvl-measurement.git
     cd pvl-measurement
     ```
 
