@@ -53,15 +53,22 @@ Für die Entwicklung vom Playwright-Skript ist es hilfreich, dieses zunächst di
 
 ### Installation
 
+Wenn Sie sich in der GitHub Codespaces mit GMT befinden, können Sie die virtuelle Python-Umgebung (venv) für die Abhängigkeiten von Playwright mitnutzen.
+Falls Sie sich in einer separaten Umgebung befinden, legen Sie sie sich eine neue venv an (`python -m venv venv`).
+
 ```bash
-python -m venv venv
+# Virtuelle Python-Umgebung aktivieren
 source venv/bin/activate
 
+# Playwright und Chromium installieren
 pip install playwright
+playwright install-deps
 playwright install chromium
 ```
 
 ### Ausführung
+
+Ausführung headless und ohne Caching:
 
 ```bash
 # Virtuelle Python-Umgebung aktivieren (falls noch nicht geschehen)
@@ -71,7 +78,7 @@ source venv/bin/activate
 python playwright-flow.py
 ```
 
-### Ausführung mit Proxy Server
+### Ausführung mit Proxy Server (optional)
 
 Mithilfe eines Reverse Proxies lassen sich die Interaktionen auf der Website isoliert vom Netzwerk testen.
 Hierfür wird das Nutzungsszenario zweimal ausgeführt. Bei der ersten Ausführung speichert der Reverse Proxy alle Netzwerkzugriffe. Bei der zweiten Ausführung agiert der Reverse Proxy als Cache, so dass die Ressourcen direkt geladen werden, ohne erneuten Zugriff auf den Server der HfT.
@@ -81,7 +88,7 @@ Hierfür wird das Nutzungsszenario zweimal ausgeführt. Bei der ersten Ausführu
 source venv/bin/activate
 
 # Reverse Proxy starten
-docker compose up squid
+docker compose up squid -d
 
 # Skript mit Proxy-Server ausführen
 PROXY_SERVER=http://localhost:3128 python playwright-flow.py
@@ -93,13 +100,16 @@ Reverse Proxy beenden:
 docker compose down
 ```
 
-### Ausführung mit UI
+### Ausführung mit UI (optional)
 
-Zum Debugging ist es hilfreich, den Browser im Headful- anstatt Headless-Modus zu starten:
+Zum Debugging ist es hilfreich, den Browser im Headful- anstatt Headless-Modus zu starten.
 
 ```sh
 HEADLESS=false python playwright-flow.py
 ```
+
+**Hinweis:**
+Innerhalb von GitHub Codespaces funktioniert dies nicht, da kein XServer zur Verfügung steht!
 
 ---
 

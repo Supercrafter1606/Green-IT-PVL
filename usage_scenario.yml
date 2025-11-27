@@ -18,6 +18,7 @@ flow:
 
   - name: Pause
     container: gcb-playwright
+    hidden: true
     commands:
       - type: console
         command: sleep 10
